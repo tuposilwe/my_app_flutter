@@ -10,7 +10,7 @@ class LearnFlutterPage extends StatefulWidget {
 class _LearnFlutterPageState extends State<LearnFlutterPage> {
   bool isSwitch = false;
   bool? isCheckBox = false;
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,11 +25,9 @@ class _LearnFlutterPageState extends State<LearnFlutterPage> {
           },
           icon: Icon(Icons.arrow_back_ios),
         ),
-       actions: [
-        IconButton(onPressed: (){
-
-        },
-         icon: const Icon(Icons.info_outline))],
+        actions: [
+          IconButton(onPressed: () {}, icon: const Icon(Icons.info_outline)),
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -51,7 +49,7 @@ class _LearnFlutterPageState extends State<LearnFlutterPage> {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-              backgroundColor: isSwitch ? Colors.pink : Colors.blue
+                backgroundColor: isSwitch ? Colors.pink : Colors.blue,
               ),
               onPressed: () {
                 debugPrint('Elevated Button');
@@ -84,18 +82,23 @@ class _LearnFlutterPageState extends State<LearnFlutterPage> {
                 ],
               ),
             ),
-            Switch(value: isSwitch,
-             onChanged: (bool newvalue){
-              setState(() {
-                isSwitch = newvalue;
-              });
-             }),
-             Checkbox(value: isCheckBox,
-              onChanged: (bool? newvalue){
-           setState(() {
-                isCheckBox = newvalue;
-              });
-              })
+            Switch(
+              value: isSwitch,
+              onChanged: (bool newvalue) {
+                setState(() {
+                  isSwitch = newvalue;
+                });
+              },
+            ),
+            Checkbox(
+              value: isCheckBox,
+              onChanged: (bool? newvalue) {
+                setState(() {
+                  isCheckBox = newvalue;
+                });
+              },
+            ),
+             Image.asset('images/thug.jpg'),
           ],
         ),
       ),
