@@ -9,14 +9,28 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: itemCount,
-      itemBuilder: (BuildContext context,int index){
+      itemBuilder: (BuildContext context, int index) {
         return ListTile(
           title: Text('Item $index + 1'),
           leading: Icon(Icons.person),
           trailing: Icon(Icons.select_all),
 
-          onTap: (){
-            
+          onTap: () {
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  title: Text('Item ${index + 1}'),
+                  content: Text('You tapped on item ${index + 1}'),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text('Close'),
+                    ),
+                  ],
+                );
+              },
+            );
           },
         );
       },
